@@ -6,7 +6,7 @@ public class HeroPlayer : MonoBehaviour
 {
     public Animator heroAnim;
     public int health = 100;
-    public float runSpeed = 5f, jumpForce = 7f;
+    public float runSpeed = 5f, jumpForce = 7f, damageValue = 25f, blockDamageValue = 10f;
     public bool onGround = true, dragonFire = false, blocking = false, isAlive = true;
     public GameObject fireball;//fireball prefab instance
     public TextMeshProUGUI healthText;
@@ -120,7 +120,7 @@ public class HeroPlayer : MonoBehaviour
         }
         else if (blocking == true)
         {
-            health = Mathf.Clamp(health - 5, 0, 100);
+            health = Mathf.Clamp(health - 10, 0, 100);
             healthText.text = "Health: " + health.ToString();//health text            
             if (health <= 0)
             {
