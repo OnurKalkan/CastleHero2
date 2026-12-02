@@ -4,6 +4,8 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public GameObject fireball;
+    public HeroPlayer heroPlayer;
+    public float randomSecond;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,10 +14,18 @@ public class Enemy : MonoBehaviour
 
     IEnumerator ThrowFireball()
     {
-        int x = Random.Range(1, 4);
-        yield return new WaitForSeconds(x);
+        randomSecond = Random.Range(1f, 3f);
+        yield return new WaitForSeconds(randomSecond);
         GameObject newFireball = Instantiate(fireball, transform.position, Quaternion.identity);
-        newFireball.GetComponent<projectile>().isRight = false;
-        StartCoroutine(ThrowFireball());
+        newFireball.GetComponent<Projectile>().isRight = false;
+        if (heroPlayer.isAlive == true)
+        {
+            StartCoroutine(ThrowFireball());
+        }
+        else
+        {
+            yield return new WaitForSeconds(randomSecond);
+            transform.GetChild(0).GetComponent<ParticleSystem>().Stop();
+        }
     }
 }

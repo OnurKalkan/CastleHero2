@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::projectile
   isHit: 0
+  isRight: 1
 --- !u!50 &1568367452765506047
 Rigidbody2D:
   serializedVersion: 5
@@ -111,7 +112,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Radius: 0.25
 --- !u!1001 &1692101237497994219
 PrefabInstance:
   m_ObjectHideFlags: 0
